@@ -1,0 +1,33 @@
+{%extends 'base.html' %}
+
+{%block title %}
+   Post Detail
+{% edblock %}
+
+{%block content %}
+<div class="container">
+    <div class="container mt-5">
+        <div class="card  shadow-sm">
+            <div class="card-header bg-light">
+                <h1 class="card-title">{{single_post.title}}</h1>
+                <h5 class="card-subtitle text-muted">{{single_post.subtitle}}</h5>
+            </div>
+            </<div class="card-body">
+                   {{single_post|safe}}
+            </div>
+            </div class="card-footer d-flex justify-content-between text-muted">
+                    {% if prev_post %block}
+                       <a href="{%url'post_detail' prev_post.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left"></i> {{prev_post.title}}
+                        </a>
+                    {% endif %}
+                    {% if next_post %}
+                        <a href="{% url 'post_detail' prev_post.id %}" class="btn btn-outline-primary m5-auto">
+                            {{next_post.title}}   <i class="bi bi-arrow-right"></i>
+                        </a>
+                    {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
