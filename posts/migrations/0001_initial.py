@@ -15,6 +15,15 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
+            name='status',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, seri=False, verbose_name='ID')),
+                ('name', models.Charfield(max_length=128, unique=True)),
+                ('description', models.Charfield(help_text='writea description about the status:', max_length=256)),
+
+            ],
+        ),
+        migrations.CreateModel(
             name='Post',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),

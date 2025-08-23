@@ -53,10 +53,13 @@ SITE_ID = 1
 
 AUTHRNTICATION_BAKENDS = [
     #Needed to Login by username in Django admin, regardless of the allauth
-    'django.contrib.auth.backends.ModelBackens',
-    # 'allauth' specific authentication methodss, suchas login byemail
+    'django.contrib.auth.backends.ModelBackend',
+    # 'allauth' specific authentication methods, such as login by email
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
+
+
+TEMPLATE_EXTENSION = "html"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -73,13 +76,14 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [str(BASE_DIR.joinpath("templates"))],
+        'DIRS': [str(BASE_DIR.joinpath('templates'))],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django,template.context_processors.request',
             ],
         },
     },
@@ -154,7 +158,7 @@ ACCOUNT-LOGOUT_REDIRECT_URL = "account_login"
 #ACCOUNT_LOGOUT_ON_GET = True
 ACCOUNT_AUTHENTICATION_METHOD = "email"
 ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_EMAIL_VERIFICATION = "manditory"
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_USERNAME_REQUIRED = False
 ACCOUNT_UNIQUE_USERNAME = False
 
@@ -163,7 +167,3 @@ ACCOUNT_UNIQUE_USERNAME = False
 
 ### Email Backend Config ###
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
-
-
-

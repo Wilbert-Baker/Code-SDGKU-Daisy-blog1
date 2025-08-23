@@ -13,4 +13,5 @@ urlpatterns = [
     path("<int:pk>/", PostDetailView.as_view(), name="post_detail"),
     path("<int:pk>/delete/", PostDeleteView.as_view(), name="post_delete"),
     path("<int:pk>/edit/", PostUpdateView.as_view(), name="post_edit"),
+    path('account/', include("allauth.urls")),
 ]
